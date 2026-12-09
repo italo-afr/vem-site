@@ -466,6 +466,13 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 .ramo-num { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 4px; }
 .ramo-num small { font-size: 1rem; font-weight: 600; color: var(--noite-suave); margin-left: 4px; }
 .ramo-valor .btn { margin-top: 18px; width: 100%; }
+.ramo-prestadores { padding-top: 26px; }
+.ramo-prestadores .ramo-hero { gap: 32px; }
+.ramo-prestadores .lead { margin-top: 14px; }
+.ramo-prestadores .acoes { margin-top: 20px; }
+.ramo-oferta { margin-top: 20px; padding: 14px 16px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--vidro); }
+.ramo-oferta p + p { margin-top: 5px; color: var(--suave); font-size: 0.92rem; }
+.ramo-valor h3 + p { margin-top: 6px; }
 .ramo-raiox { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 40px; }
 .ramo-raiox h2 { margin: 0 0 4px; }
 .ramo-outros { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -477,6 +484,16 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
   .ramo-hero, .ramo-preco { grid-template-columns: 1fr; gap: 24px; }
   .ramo-dores { grid-template-columns: 1fr; }
   .ramo-raiox { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .ramo-prestadores { padding-top: 14px; }
+  .ramo-prestadores .ramo-hero { margin-top: 8px; gap: 22px; }
+  .ramo-prestadores .sobre { margin-bottom: 12px; }
+  .ramo-prestadores .acoes .btn { width: 100%; padding-inline: 12px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ramo-prestadores .ramo-capa img { transition: none; }
+  .ramo-prestadores .ramo-capa:hover img { scale: 1; }
 }
 
 /* Prévia do site */

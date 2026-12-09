@@ -6,6 +6,7 @@ const JORNADA = (() => {
     const tipo = TIPOS.some((t) => t.id === q.get('tipo')) ? q.get('tipo') : ramo.tipo;
     return {
       ramo: ramo.id, tipo,
+      origem: origemContato(q.get('origem')),
       nome: (q.get('nome') || '').trim().slice(0, 40),
       cidade: (q.get('cidade') || '').trim().slice(0, 40),
       cor: /^#[0-9a-f]{6}$/i.test(q.get('cor') || '') ? q.get('cor') : '#0f8f7e',
@@ -23,6 +24,7 @@ const JORNADA = (() => {
     if (e.nome) q.set('nome', e.nome);
     if (e.cidade) q.set('cidade', e.cidade);
     if (/^#[0-9a-f]{6}$/i.test(e.cor || '')) q.set('cor', e.cor);
+    if (origemContato(e.origem)) q.set('origem', e.origem);
     return q;
   }
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

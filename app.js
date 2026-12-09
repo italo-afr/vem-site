@@ -2,10 +2,16 @@
   const $ = (s) => document.querySelector(s);
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const temWhatsApp = CONTATO.whatsappDisponivel;
-  const wa = CONTATO.url;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const estado = JORNADA.ler();
+  const wa = (texto) => CONTATO.url(texto, estado.origem);
+  function linkComOrigem(caminho) {
+    if (!estado.origem) return caminho;
+    const url = new URL(caminho, location.href);
+    url.searchParams.set('origem', estado.origem);
+    return url.href;
+  }
   // Sem ramo na URL, mantém o orçamento inicial simples, sem adicionais.
   if (!new URLSearchParams(location.search).has('ramo')) estado.adicionais = new Set();
   const MAX_EXTRAS = 15;
@@ -15,6 +21,7 @@
   $("#ano").textContent = new Date().getFullYear();
   $("#emailLink").textContent = CONFIG.email;
   $("#emailLink").href = "mailto:" + CONFIG.email;
+  $('#linkClimatizacao').href = linkComOrigem('site-para-prestadores-de-servico.html');
   document.querySelectorAll("[data-wa]").forEach((el) => {
     el.href = wa(el.dataset.wa);
     el.target = "_blank";
@@ -47,7 +54,8 @@
 
   // Cartão de exemplo do topo
   const ex = calcular({ tipo: "institucional", extras: 0, adicionais: new Set(["agendamento"]) });
-  $("#hcPreco").textContent = brl(ex.mensal) + "/mês";
+  $("#hcPreco").textContent = "12 × " + brl(ex.mensal);
+  $("#hcTotal").textContent = brl(ex.mensal * 12);
   $("#hcPrazo").textContent = ex.dias + " dias";
   $("#nDias").textContent = Math.min(...TIPOS.map((t) => t.dias)) + " dias";
   $("#nMensal").textContent = brl(Math.min(...TIPOS.map((t) => t.mensal))) + "/mês";
@@ -65,8 +73,8 @@
         <p>${esc(r.texto)}</p>
         <div class="ramo-links">
           <a class="btn" href="#montar" id="ramoUsar">Ver preço para o meu negócio</a>
-          <a href="modelo.html?m=${r.id}">Ver site-modelo deste ramo →</a>
-          <a href="${r.pagina}">Saiba mais sobre sites para ${esc(r.nome.toLowerCase())} →</a>
+          <a href="${esc(linkComOrigem('modelo.html?m=' + r.id))}">Ver site-modelo deste ramo →</a>
+          <a href="${esc(linkComOrigem(r.pagina))}">Saiba mais sobre sites para ${esc(r.nome.toLowerCase())} →</a>
         </div>
       </div>
       <ul>${r.itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
@@ -136,6 +144,8 @@
   function atualizar() {
     const c = calcular(estado);
     const mensal = estado.modo === "mensal";
+    const total = brl(c.mensal * 12);
+    const aposMateriais = "após recebermos todos os materiais combinados";
 
     $("#paginasBox").hidden = !c.tipo.extras;
     $("#pgNum").textContent = c.extras;
@@ -154,14 +164,14 @@
     $("#rPreco").textContent = novoPreco;
     $("#rSufixo").textContent = mensal ? "/mês" : "";
     $("#rDet").textContent = mensal
-      ? `12 meses, sem entrada. Total de ${brl(c.mensal * 12)}, com hospedagem e manutenção inclusas.`
-      : `Pagamento único: ${Math.round(DESCONTO_AVISTA * 100)}% de desconto sobre as 12 mensalidades, com arredondamento final para dezenas. Primeiro ano de manutenção incluso. Sem fidelidade.`;
+      ? `12 mensalidades, sem entrada. Total de ${total}, com hospedagem e manutenção no primeiro ano.`
+      : `Pagamento único, com primeiro ano de hospedagem e manutenção. Sem fidelidade.`;
     $('#arredondamentoNota').hidden = mensal;
     $("#rPrazo").textContent = c.dias + " dias";
     $("#rPaginas").textContent = c.paginas === 1 ? "1 página" : c.paginas + " páginas";
 
-    const inclui = [c.tipo.nome, ...c.adds.map((a) => a.nome), "Botão de WhatsApp e Google Meu Negócio", "Domínio no seu nome"];
-    inclui.push(`Plano ${c.plano.nome} de manutenção${mensal ? "" : " no primeiro ano"}`);
+    const inclui = [c.tipo.nome, ...c.adds.map((a) => a.nome), "Botão de WhatsApp", "Domínio no seu nome", `Plano ${c.plano.nome} de manutenção no primeiro ano`];
+    if (c.plano === PLANOS[2]) inclui.push("Gestão do Perfil da Empresa no Google para negócios elegíveis com atendimento presencial");
     $("#rInclui").innerHTML = inclui.map((i) => `<li>${esc(i)}</li>`).join("");
 
     const ramo = RAMOS.find((r) => r.id === estado.ramo).nome;
@@ -171,9 +181,9 @@
       `• Tipo: ${c.tipo.nome} (${c.paginas} ${c.paginas === 1 ? "página" : "páginas"})`,
       `• Adicionais: ${c.adds.length ? c.adds.map((a) => a.nome).join(", ") : "nenhum"}`,
       `• Ramo: ${ramo}`,
-      `• Manutenção: plano ${c.plano.nome}`,
-      `• Pagamento: ${mensal ? "assinatura de " + brl(c.mensal) + "/mês por 12 meses" : brl(c.avista) + " à vista, com o primeiro ano de manutenção"}`,
-      `• Prazo: ${c.dias} dias`,
+      `• Manutenção: plano ${c.plano.nome} no primeiro ano`,
+      `• Pagamento: ${mensal ? `12 × ${brl(c.mensal)}, total de ${total}, sem entrada` : brl(c.avista) + " à vista"}`,
+      `• Prazo previsto: ${c.dias} dias ${aposMateriais}`,
     ];
     $("#rPedir").href = wa(linhas.join("\n"));
     $('#pedidoContexto').hidden = !estado.nome;
@@ -526,7 +536,7 @@
 
   // Portfólio de modelos
   $("#modelosLista").innerHTML = MODELOS.map(
-    (m) => `<a class="mod" href="modelo.html?m=${m.id}" style="--m-bg:${m.tema.bg};--m-tinta:${m.tema.tinta};--m-cor:${m.tema.cor};--m-corTinta:${m.tema.corTinta};--m-fonte:${m.tema.fonte}">
+    (m) => `<a class="mod" href="${esc(linkComOrigem('modelo.html?m=' + m.id))}" style="--m-bg:${m.tema.bg};--m-tinta:${m.tema.tinta};--m-cor:${m.tema.cor};--m-corTinta:${m.tema.corTinta};--m-fonte:${m.tema.fonte}">
       <div class="mod-tela">
         <div class="mod-barra" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="mod-corpo mod-capa" style="--m-capa:url(img/modelos/${m.capa}.webp)"><small>${esc(m.tag)}</small><strong>${esc(m.chamada)}</strong><span class="mod-cta">${esc(m.cta)}</span></div>
