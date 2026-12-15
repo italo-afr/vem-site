@@ -19,8 +19,6 @@
   // Marca, rodapé e links fixos de WhatsApp
   document.querySelectorAll("[data-nome]").forEach((el) => (el.textContent = CONFIG.nome));
   $("#ano").textContent = new Date().getFullYear();
-  $("#emailLink").textContent = CONFIG.email;
-  $("#emailLink").href = "mailto:" + CONFIG.email;
   $('#linkClimatizacao').href = linkComOrigem('site-para-prestadores-de-servico.html');
   document.querySelectorAll("[data-wa]").forEach((el) => {
     el.href = wa(el.dataset.wa);
@@ -37,6 +35,14 @@
         el.querySelector('svg').innerHTML = '<path fill="currentColor" d="M3 5h18v14H3V5Zm2 2v1l7 5 7-5V7l-7 5-7-5Zm0 3v7h14v-7l-7 5-7-5Z"/>';
       } else el.textContent = el.textContent.replace(/(?:no|pelo) WhatsApp/g, 'por e-mail');
     });
+  }
+
+  // Ao chegar ao rodapé já há contato visível. Evita cobrir os links com o botão.
+  if ('IntersectionObserver' in window) {
+    const atalho = $('.wa-fixo');
+    new IntersectionObserver(([item]) => {
+      atalho.hidden = item.isIntersecting;
+    }).observe($('.rodape'));
   }
 
   // Navegação acessível também no celular.

@@ -57,7 +57,7 @@ button { font: inherit; cursor: pointer; }
 .topo { position: sticky; top: 12px; z-index: 10; margin-top: 12px; }
 .topo-in { display: flex; align-items: center; gap: 24px; height: 62px; padding: 0 10px 0 20px; background: rgba(255, 255, 255, 0.7); border: 1px solid var(--vidro-borda); border-radius: 999px; backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 12px 34px -20px rgba(40, 40, 120, 0.5); }
 .marca { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.1rem; color: var(--tinta); text-decoration: none; letter-spacing: -0.02em; }
-.marca-ponto { width: 14px; height: 14px; border-radius: 5px; background: linear-gradient(135deg, var(--cor), var(--acento)); transform: rotate(45deg); }
+.marca-ponto { flex: none; width: 30px; height: 30px; background: url("favicon.svg") center/contain no-repeat; }
 .menu { display: flex; gap: 4px; margin-left: auto; }
 .menu a { color: var(--suave); text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 8px 12px; border-radius: 999px; transition: background 0.15s, color 0.15s; }
 .menu a:hover { color: var(--tinta); background: var(--cor-claro); }
@@ -103,7 +103,7 @@ button { font: inherit; cursor: pointer; }
 .flut-b { bottom: 0; right: 6px; animation-delay: -3s; }
 .flut-b i { background: linear-gradient(135deg, #14b8a6, var(--acento)); color: #06231f; }
 .cubo { position: absolute; z-index: 1; border-radius: 26%; background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(160, 158, 255, 0.35)); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: inset -8px -10px 22px rgba(91, 91, 214, 0.25), 0 22px 40px -20px rgba(60, 60, 150, 0.55); animation: boia 7s ease-in-out infinite; }
-.cubo-a { width: 84px; height: 84px; right: -10px; top: -14px; transform: rotate(14deg); animation-delay: -2s; }
+.cubo-a { width: 84px; height: 84px; right: -4px; top: -14px; transform: rotate(14deg); animation-delay: -2s; }
 .cubo-b { width: 54px; height: 54px; left: -30px; bottom: 8px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(45, 212, 191, 0.4)); animation-delay: -4.5s; }
 @keyframes boia { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 
@@ -277,14 +277,69 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 .faq p { color: var(--suave); padding-bottom: 20px; }
 
 /* Final e rodapé */
-.final { position: relative; overflow: hidden; background: linear-gradient(150deg, #1f1f4d, var(--noite) 55%); color: #fff; padding: 84px 0; border-radius: 40px; margin: 0 clamp(8px, 2vw, 28px); }
-.final::before, .final::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
-.final::before { width: 420px; height: 420px; left: -120px; top: -180px; background: radial-gradient(circle, rgba(139, 136, 255, 0.5), transparent 68%); }
-.final::after { width: 380px; height: 380px; right: -110px; bottom: -200px; background: radial-gradient(circle, rgba(45, 212, 191, 0.35), transparent 68%); }
-.final-in { text-align: center; position: relative; z-index: 1; }
-.final .acoes { justify-content: center; }
-.rodape { padding: 28px 0; color: var(--suave); font-size: 0.9rem; }
-.rodape-in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.final, .rodape { background: #111127; color: white; }
+.final {
+  padding-block: clamp(44px, 5vw, 76px);
+  border-radius: 40px 40px 0 0;
+  background:
+    url("img/ondas.svg") right top / 68% 100% no-repeat,
+    radial-gradient(ellipse at 90% -20%, #263757, transparent 55%),
+    radial-gradient(ellipse at 18% -50%, #4840ab, transparent 74%), #111127;
+}
+.final-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.final-in h2 { font-size: clamp(2.1rem, 3.6vw, 3.15rem); line-height: 1.13; letter-spacing: -.045em; }
+.final-in h2 span { color: var(--acento-claro); }
+.final .acoes { justify-content: center; margin: 0; }
+.final .btn { gap: 12px; }
+.final .btn-contorno { background: #181830d9; border-color: #a9a9c6; }
+.final .btn-contorno:hover { background: #343455; border-color: white; }
+.final#contato .final-in { display: block; text-align: center; }
+.final#contato .acoes { margin-top: 26px; }
+
+/* Rodapé compartilhado, inclusive com JavaScript desativado. */
+.rodape { font-size: .9rem; color: #c9cbe2; }
+.rodape :focus-visible, .final :focus-visible { outline-color: var(--acento-claro); outline-offset: 4px; }
+.rodape a { color: inherit; text-decoration: none; transition: color .16s; }
+.rodape a:hover { color: var(--acento-claro); }
+.rodape-grade { display: grid; grid-template-columns: 1.15fr .78fr 1fr 1.1fr; gap: clamp(24px, 3.6vw, 60px); padding: 54px 0 46px; border-top: 1px solid #ffffff21; }
+.rodape-grade h2 { color: white; font-size: 1rem; font-weight: 700; letter-spacing: -.015em; margin: 6px 0 17px; }
+.rodape .marca { color: white; font-size: 1.5rem; gap: 11px; letter-spacing: -.045em; width: fit-content; }
+.rodape .marca-ponto { width: 40px; height: 40px; }
+.rodape-marca p { max-width: 26ch; margin-block: 17px 22px; line-height: 1.7; }
+.rodape-redes { display: flex; gap: 12px; }
+.rodape-redes a { display: grid; place-items: center; width: 42px; height: 42px; color: white; border-radius: 50%; border: 1px solid #ffffff35; background: #ffffff08; }
+.rodape-redes a:hover { border-color: currentColor; }
+.rodape nav a { display: block; width: fit-content; padding: 5px 0; }
+.rodape-contato > :is(a,p) { display: flex; gap: 11px; align-items: flex-start; padding: 6px 0; overflow-wrap: anywhere; }
+.rodape-contato svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--acento-claro); }
+.rodape-base { border-top: 1px solid #ffffff21; padding: 21px 0 max(21px,env(safe-area-inset-bottom)); display: flex; gap: 28px; align-items: center; font-size: .82rem; color: #b2b4d0; }
+.rodape-topo { display: inline-flex; margin-left: auto; align-items: center; gap: 10px; padding: 6px 0; font-weight: 600; }
+.rodape-topo svg { color: var(--acento-claro); }
+.wa-fixo[hidden] { display: none; }
+@media (max-width: 1020px) {
+  .rodape-grade { grid-template-columns: 1fr 1fr; gap: 28px 8vw; padding-block: 36px; }
+  .rodape-contato { grid-row: 1; grid-column: 2; }
+  .final-in { flex-direction: column; text-align: center; }
+}
+@media (max-width: 640px) {
+  .final { border-radius: 26px 26px 0 0; background-size: 100% 66%, auto, auto, auto; }
+  .final-in { gap: 22px; }
+  .final .acoes { width: min(100%, 340px); margin-inline: auto; }
+  .final .btn { width: 100%; }
+  .rodape .wrap { width: calc(100% - 44px); }
+  .rodape-grade { grid-template-columns: .88fr 1.12fr; gap: 24px 16px; padding-block: 30px; font-size: .87rem; }
+  .rodape-marca, .rodape-contato { grid-column: 1 / -1; grid-row: auto; }
+  .rodape-marca { position: relative; }
+  .rodape-marca p { max-width: 38ch; margin: 12px 0 0; }
+  .rodape-redes { position: absolute; right: 0; top: 0; gap: 8px; }
+  .rodape-grade h2 { margin-bottom: 10px; }
+  .rodape-grade nav a { padding: 8px 0; line-height: 1.38; }
+  .rodape-contato { border-top: 1px solid #ffffff21; padding-top: 18px; }
+  .rodape-contato > :is(a,p) { padding: 8px 0; }
+  .rodape-base { flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; font-size: .78rem; }
+  .rodape-topo { margin: 0; justify-content: center; width: 100%; }
+}
+
 
 /* Entrada suave ao rolar (só quando o script liga a classe "anima") */
 .anima .rev { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
@@ -298,7 +353,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
   .hero-vis { max-width: 440px; margin-inline: auto; width: 100%; }
   .flut-a { left: -6px; }
   .flut-b { right: -6px; }
-  .cubo-a { right: -8px; }
+  .cubo-a { right: -4px; }
   .cubo-b { left: -8px; }
   .numeros { grid-template-columns: 1fr 1fr; margin-top: 36px; }
   .planos, .grade3 { grid-template-columns: 1fr; }
@@ -306,7 +361,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
   .avulsos { grid-template-columns: 1fr 1fr; }
   .resumo { position: relative; top: auto; }
   .sec { padding: 56px 0; }
-  .sec-alt, .final { border-radius: 28px; }
+  .sec-alt { border-radius: 28px; }
 }
 @media (max-width: 560px) {
   .checks, .avulsos, .mods, .mods-2 { grid-template-columns: 1fr; }
@@ -354,9 +409,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 .sis-lista li { padding: 14px 18px 14px 46px; position: relative; border-radius: 16px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); font-weight: 600; backdrop-filter: blur(8px); }
 .sis-lista li::before { content: "✓"; position: absolute; left: 18px; color: var(--acento-claro); font-weight: 800; }
 
-/* Rodapé e botão fixo de WhatsApp */
-.rodape-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.rodape { padding-bottom: 88px; }
+/* Botão fixo de WhatsApp */
 .wa-fixo { position: fixed; right: 18px; bottom: 18px; z-index: 20; display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border-radius: 999px; background: #25d366; color: #06311b; font-weight: 800; text-decoration: none; box-shadow: 0 18px 34px -14px rgba(18, 140, 70, 0.9); transition: transform 0.18s; }
 .wa-fixo:hover { transform: translateY(-3px) scale(1.03); }
 
@@ -484,7 +537,6 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 .ramo-outros h2 { width: 100%; margin: 0 0 6px; font-size: 1.1rem; }
 .ramo-outros a { background: var(--vidro); border: 1px solid var(--vidro-borda); border-radius: 999px; padding: 8px 16px; font-weight: 600; text-decoration: none; color: var(--tinta); font-size: 0.92rem; }
 .ramo-outros a:hover { background: #fff; color: var(--cor-esc); }
-.rodape-ramos { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; font-size: 0.86rem; }
 @media (max-width: 900px) {
   .ramo-hero, .ramo-preco { grid-template-columns: 1fr; gap: 24px; }
   .ramo-dores { grid-template-columns: 1fr; }
@@ -635,8 +687,7 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 /* ===== Celular: leitura mais curta e toques mais fáceis (até 640 px) ===== */
 @media (max-width: 640px) {
   .sec { padding: 40px 0; }
-  .sec-alt, .final { border-radius: 24px; margin-inline: 8px; }
-  .final { padding: 52px 0; }
+  .sec-alt { border-radius: 24px; margin-inline: 8px; }
   .sub { font-size: 1rem; }
 
   /* O topo já tem "Fale com a gente"; a bolinha cobria textos e botões. */
@@ -715,10 +766,6 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
   .grade3 p { font-size: 0.9rem; margin-top: 2px; }
 
   /* Rodapé com links fáceis de tocar */
-  .rodape { padding: 24px 0 32px; }
-  .rodape-in { flex-direction: column; gap: 14px; }
-  .rodape-links, .rodape-ramos { display: flex; flex-direction: column; gap: 0; }
-  .rodape-links a, .rodape-ramos a { display: block; padding: 9px 0; }
 
   /* Telas dos projetos: carrossel, uma tela por vez */
   .telas, .telas-cel, .telas-cel:has(> .tela:only-child) {
@@ -733,7 +780,9 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 /* Em telas de toque não existe "passar o mouse": o aviso de ampliar fica sempre visível. */
 @media (hover: none) { .tela-abrir::after { opacity: 1; content: "Toque para ampliar"; } }
 @media (max-width: 360px) {
-  .topo-in { gap: 6px; padding-left: 12px; }
+  .topo-in { gap: 6px; padding-left: 10px; padding-right: 6px; }
+  .topo .marca-ponto { width: 23px; height: 23px; }
+  .topo .marca { font-size: .86rem; gap: 4px; }
   #contatoTopo { white-space: nowrap; font-size: .72rem; padding: 8px 10px; }
   .menu-toggle { padding: 8px 10px; }
 }
@@ -742,12 +791,33 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
 .migalhas { font-size: .85rem; color: var(--suave); margin-bottom: 14px; }
 .migalhas a { color: inherit; display: inline-block; padding: 6px 0; }
 .artigo h1 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); line-height: 1.12; letter-spacing: -.03em; }
-.artigo-data { color: var(--suave); font-size: .88rem; margin-top: 10px; }
-.artigo h2 { margin-top: 36px; font-size: 1.35rem; }
+.artigo .artigo-data { color: var(--suave); font-size: .88rem; margin-top: 10px; }
+.artigo h2 { margin-top: 36px; font-size: 1.35rem; line-height: 1.28; }
 .artigo p, .artigo li { color: var(--tinta); line-height: 1.7; }
 .artigo ul, .artigo ol { padding-left: 22px; display: grid; gap: 8px; margin-top: 12px; }
 .artigo p + p { margin-top: 12px; }
+.artigo .artigo-intro { font-size: 1.1rem; color: #353650; margin: 22px 0 36px; }
+.artigo a:not(.btn) { text-underline-offset: 3px; }
+.artigo-precos { margin: 16px 0 20px; width: 100%; background: #fff; border-radius: 18px; border-spacing: 0; overflow: hidden; text-align: left; font-variant-numeric: tabular-nums; }
+.artigo-precos caption { text-align: left; margin-bottom: 12px; font-size: .9rem; color: var(--suave); }
+.artigo-precos :is(th,td) { padding: 14px 18px; }
+.artigo-precos thead th:first-child { border-radius: 16px 0 0; }
+.artigo-precos thead th:last-child { border-radius: 0 16px 0 0; }
+.artigo-precos thead th { background: var(--noite); color: white; }
+.artigo-precos td { font-weight: 700; color: var(--cor-esc); white-space: nowrap; }
+.artigo-precos small { display: block; font-weight: 500; color: var(--suave); white-space: normal; }
+.artigo-precos tbody tr + tr > * { border-top: 1px solid var(--linha); }
+.artigo-exemplo { background: #ffffffce; padding: 20px 22px; border-left: 4px solid var(--cor); border-radius: 0 16px 16px 0; }
 .artigo-cta { margin-top: 40px; }
+.artigo-cta .btn { flex: none; }
+@media(max-width: 540px) {
+  .artigo-precos { font-size: clamp(.8rem,3.5vw,.95rem); }
+  .artigo-precos :is(th,td) { padding: 12px 6px; }
+  .artigo-precos small { font-size: .77rem; }
+  .artigo-precos th[scope=row] { width: 31%; }
+  .artigo-precos td:nth-child(2) { width: 27%; }
+  .artigo .artigo-intro { font-size: 1.02rem; }
+}
 .artigo-cta h2 { margin-top: 0; }
 .artigo-lista { list-style: none; padding: 0 !important; }
 .artigo-lista a { display: inline-block; padding: 6px 0; font-weight: 600; }

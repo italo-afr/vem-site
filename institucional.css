@@ -1,0 +1,56 @@
+.empresa { padding-block: 38px 78px; }
+.topo .menu [aria-current="page"] { color: var(--cor-esc); background: var(--cor-claro); }
+.empresa h1 { letter-spacing: -.048em; line-height: 1.1; }
+.empresa h1 span { color: var(--cor-esc); }
+.empresa-intro { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 6%; padding-block: 12px 72px; }
+.empresa-intro p:not(.lead), .empresa-casos p, .empresa-lista p { color: var(--suave); margin-top: 16px; line-height: 1.75; }
+.empresa .btn { gap: 10px; }
+.empresa svg { flex: none; }
+.empresa figure { margin: 0; }
+.empresa-vitrine {
+  display: block; position: relative; aspect-ratio: 1.35; overflow: hidden;
+  border-radius: var(--raio-g); box-shadow: var(--sombra);
+  background: url("img/ondas.svg") center/cover, radial-gradient(circle at 85% 8%, #796dea, transparent 60%), linear-gradient(145deg, #292666,#483bc4);
+}
+.empresa-vitrine img { position: absolute; height: auto; box-shadow: 0 16px 42px #09093652; }
+.empresa-vitrine img:first-child { width: 86%; left: 6%; top: 13%; border-radius: 3% / 5%; transform: rotate(-3deg); }
+.empresa-vitrine img + img { width: 23%; bottom: 6%; right: 6%; border: clamp(3px,.4vw,6px) solid #18182f; border-radius: 15% / 7%; transform: rotate(5deg); }
+.empresa figcaption { text-align: center; color: var(--suave); margin-top: 12px; font-size: .84rem; }
+.empresa-bloco { padding: 60px 0; border-top: 1px solid #14142b20; }
+.empresa-bloco h2 { max-width: 28ch; font-size: clamp(1.75rem, 3vw, 2.2rem); line-height: 1.18; }
+.empresa-casos { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.empresa-casos article { background: #ffffffdb; padding: clamp(22px,3vw,36px); display: flex; flex-direction: column; align-items: start; border: 1px solid white; border-radius: 22px; }
+.empresa-casos h3 { font-size: 1.4rem; letter-spacing: -.025em; }
+.empresa-casos p { margin-block: 12px 24px; }
+.empresa-casos a, .empresa-link { display: inline-flex; align-items: center; gap: 8px; color: var(--cor-esc); text-decoration: none; font-weight: 700; margin-top: auto; }
+.empresa-link { margin-top: 20px; }
+.empresa-casos a:hover, .empresa-link:hover { text-decoration: underline; }
+.empresa-divisao { display: grid; grid-template-columns: .85fr 1.5fr; gap: 10%; }
+.empresa-lista h3 { font-size: 1.18rem; letter-spacing: -.02em; }
+.empresa-lista p { margin-top: 6px; }
+.empresa-lista h3:not(:first-child) { margin-top: 26px; }
+.empresa-faixa { color: white; background: url("img/ondas.svg") right center/65% 100% no-repeat, linear-gradient(125deg,#2c2867,#111127); padding: clamp(26px,5vw,54px); border-radius: var(--raio-g); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.empresa-faixa h2 { font-size: 2rem; }
+.empresa-faixa p { max-width: 58ch; line-height: 1.7; margin-top: 12px; color: #e4e5ff; }
+.empresa-faixa p a { color: var(--acento-claro); }
+.empresa-faixa .btn { flex: none; }
+.empresa-form { padding: clamp(24px,3vw,38px); border-radius: var(--raio-g); background: #fffe; border: 1px solid white; box-shadow: var(--sombra); }
+.empresa-form h2 { font-size: 1.55rem; line-height: 1.24; }
+.empresa-intro .empresa-form p { margin-top: 8px; font-size: .94rem; }
+.empresa-form label { display: block; font-weight: 700; font-size: .92rem; margin: 16px 0 6px; }
+.empresa-form input, .empresa-form select { display: block; font: inherit; color: var(--tinta); width: 100%; background-color: white; border: 1px solid #b3b3ce; border-radius: 12px; padding: 12px; }
+.empresa-form button { width: 100%; margin-top: 22px; }
+@media(max-width: 850px) {
+  .empresa { padding-block: 24px 44px; }
+  .empresa-intro, .empresa-divisao, .empresa-casos { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .empresa-intro { padding-bottom: 38px; }
+  .empresa figure { max-width: 560px; margin: auto; width: 100%; }
+  .empresa-bloco { padding-block: 36px; }
+  .empresa-faixa { flex-direction: column; align-items: start; }
+}
+@media(max-width: 500px) {
+  .empresa .acoes .btn, .empresa-faixa .btn { width: 100%; }
+  .empresa .lead { font-size: 1.05rem; }
+  .empresa-faixa .btn { padding-inline: 10px; }
+  .empresa-casos { gap: 14px; }
+}
