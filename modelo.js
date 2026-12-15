@@ -88,18 +88,19 @@
 
   // Hero
   const texto = `<p class="m-tag">${esc(m.tag)}</p><h1>${esc(m.chamada)}</h1><p class="m-lead">${esc(m.texto)}</p>${cta()}`;
-  const fundo = `<img class="h-bg" src="${foto(m.capa)}" alt="${esc(m.capaAlt)}">`;
+  const capa = `src="${foto(m.capa)}" alt="${esc(m.capaAlt)}" fetchpriority="high"`;
+  const fundo = `<img class="h-bg" ${capa}>`;
   let hero;
   if (m.hero === "foto")
     hero = `<section class="m-hero h-foto">${fundo}<div class="m-wrap"><div class="h-txt">${texto}</div><ul class="h-faixa">${m.destaques.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div></section>`;
   else if (m.hero === "escuro")
     hero = `<section class="m-hero h-escuro${m.centro ? " h-centro" : ""}">${fundo}<div class="m-wrap"><div class="h-txt">${texto}</div><div class="m-destaques">${m.destaques.map((d) => `<span>${esc(d)}</span>`).join("")}</div></div></section>`;
   else if (m.hero === "banner")
-    hero = `<section class="m-hero h-banner"><div class="m-wrap"><div class="h-banner-img"><img src="${foto(m.capa)}" alt="${esc(m.capaAlt)}"><div class="h-banner-caixa">${texto}</div></div>
+    hero = `<section class="m-hero h-banner"><div class="m-wrap"><div class="h-banner-img"><img ${capa}><div class="h-banner-caixa">${texto}</div></div>
       <ul class="h-vantagens">${m.destaques.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div></section>`;
   else
     hero = `<section class="m-hero h-lado${m.hero === "arco" ? " h-arco" : ""}"><div class="m-wrap"><div>${texto}<ul class="m-check h-lista">${m.destaques.slice(1).map((d) => `<li>${esc(d)}</li>`).join("")}</ul></div>
-      <div class="h-caixa"><img src="${foto(m.capa)}" alt="${esc(m.capaAlt)}"><span class="h-selo">${esc(m.destaques[0])}</span></div></div></section>`;
+      <div class="h-caixa"><img ${capa}><span class="h-selo">${esc(m.destaques[0])}</span></div></div></section>`;
 
   // Cabeçalho: seis estruturas diferentes
   const links = m.secoes.map((s) => `<a href="#${s.id}">${esc(s.menu || s.titulo)}</a>`).concat(`<a href="#contato">Contato</a>`);

@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Modelo de demonstração</title>
+  <!-- Início da pré-carga gerada por ferramentas/gerar_ramos.py -->
+  <script>
+    (() => {
+      const capas = {"saude": "img/modelos/saude-hero.webp", "alimentacao": "img/modelos/cantina-hero.webp", "servicos": "img/modelos/clima-hero.webp", "escritorios": "img/modelos/adv-hero.webp", "lojas": "img/modelos/lume-hero.webp", "outros": "img/modelos/studio-hero.webp"};
+      const id = new URLSearchParams(location.search).get('m');
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.type = 'image/webp';
+      link.setAttribute('fetchpriority', 'high');
+      link.href = Object.hasOwn(capas, id) ? capas[id] : "img/modelos/saude-hero.webp";
+      document.head.append(link);
+    })();
+  </script>
+  <!-- Fim da pré-carga -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +39,6 @@
   <script src="config.js?v=91e9b3473f10"></script>
   <script src="jornada.js?v=50bc4b0ba632"></script>
   <script src="modelos.js?v=def1521ce154"></script>
-  <script src="modelo.js?v=4d8c0a6774cc"></script>
+  <script src="modelo.js?v=b96f150a96d3"></script>
 </body>
 </html>
