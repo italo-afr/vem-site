@@ -4,6 +4,7 @@ const CONFIG = {
   whatsapp: "5519991369828", // DDI + DDD + número, só dígitos
   email: "vemsitecontato@gmail.com",
   linkedin: "https://www.linkedin.com/company/vemsite/",
+  instagram: "https://www.instagram.com/vemsite/",
   horario: "Segunda a sexta, das 8h às 17h30",
   // Chave gratuita da API PageSpeed Insights (Google Cloud). Restrinja a chave ao
   // domínio do site. Vazia = o raio-X vira pedido manual pelo WhatsApp.
@@ -14,6 +15,7 @@ const CONFIG = {
 const ORIGENS_CONTATO = Object.freeze({
   prestadores: 'Página de prestadores',
   linkedin: 'LinkedIn',
+  instagram: 'Instagram',
   indicacao: 'Indicação',
 });
 const origemContato = (valor) => Object.hasOwn(ORIGENS_CONTATO, valor) ? valor : '';
