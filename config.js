@@ -5,7 +5,7 @@ const CONFIG = {
   email: "vemsitecontato@gmail.com",
   linkedin: "https://www.linkedin.com/company/vemsite/",
   instagram: "https://www.instagram.com/vemsite/",
-  horario: "Segunda a sexta, das 8h às 17h30",
+  horario: "Segunda a sexta, das 18h30 às 21h30 e aos sábados das 9h às 13h",
   // Chave gratuita da API PageSpeed Insights (Google Cloud). Restrinja a chave ao
   // domínio do site. Vazia = o raio-X vira pedido manual pelo WhatsApp.
   pagespeedKey: "AIzaSyD3LGKyQCyFFr-2ylO8D7OWY3Tbv6Ws1nY",
@@ -98,7 +98,7 @@ const FAQ = [
   ["O domínio fica no meu nome?", "Sim, sempre. Textos, fotos e logotipo também são seus desde o primeiro dia."],
   ["Vocês mexem em site que não fizeram?", "Sim. Os serviços avulsos e os planos de manutenção valem para qualquer site. Antes de começar, fazemos um raio-X grátis para saber o que ele precisa."],
   ["O que conta como alteração?", "Troca de texto, imagem, telefone, horário ou preço, com até 30 minutos de trabalho. O plano Básico inclui uma por mês e o Profissional, até quatro. Página ou função nova tem orçamento à parte."],
-  ["Vocês fazem suporte de TI?", "Fazemos suporte remoto para pequenos negócios: e-mail profissional, domínio e hospedagem e computadores (programas, lentidão, vírus e atualizações). O atendimento é de segunda a sexta, das 8h às 17h30, por chamado avulso ou pacote mensal. Os preços estão na página de suporte."],
+  ["Vocês fazem suporte de TI?", "Fazemos suporte remoto para pequenos negócios: e-mail profissional, domínio e hospedagem e computadores (programas, lentidão, vírus e atualizações). O atendimento é de segunda a sexta, das 18h30 às 21h30 e aos sábados das 9h às 13h, por chamado avulso ou pacote mensal. Os preços estão na página de suporte."],
   ["Posso pagar à vista?", "Pode. O valor à vista é calculado com 10% de desconto sobre as 12 mensalidades e arredondado para a dezena mais próxima. Inclui o primeiro ano de manutenção, sem fidelidade."],
   ["O que acontece após o primeiro ano?", "Você pode continuar em um plano de manutenção, sem fidelidade, ou levar seu site para outra hospedagem."],
   ["Todo negócio pode ter um Perfil da Empresa no Google?", "O perfil é destinado a negócios que atendem clientes presencialmente, no próprio local ou na região em que prestam serviços, conforme as regras do Google. Para negócios exclusivamente on-line, a busca orgânica do site continua sendo uma opção."],
