@@ -1,0 +1,27 @@
+.vb-start{margin:12px 0 4px;border:1px solid #cacbf6;background:#fff;color:var(--cor-esc);padding:10px 16px;border-radius:30px;font-weight:800;min-height:44px}
+.vb-start::before,#vb-title::before{content:"";display:inline-block;width:10px;height:10px;background:#19baa9;border-radius:50%;box-shadow:0 0 0 4px #29d4bf33;margin-right:12px}
+.vb-start:hover{background:var(--cor-claro)}
+html:has(#vb[open]){overflow:hidden}
+#vb{padding:0;margin:auto;border:0;border-radius:22px;background:white;color:var(--tinta);width:min(440px,96vw);height:min(670px,92vh);height:min(670px,94dvh);max-width:96vw;max-height:96dvh;box-shadow:0 22px 80px #13133455;text-align:left}
+#vb[open]{display:flex;flex-direction:column}
+#vb::backdrop{background:#13132e99}
+#vb button,#vb a{border:0;background:transparent;color:inherit;min-height:44px;padding:6px 10px;font-weight:750;font-size:.92rem}
+#vb button:focus-visible,#vb a:focus-visible{outline:3px solid #139d93;outline-offset:-3px}
+.vb-head,#vb-form{display:flex;gap:6px;align-items:center;padding:9px 14px}
+.vb-head{background:var(--noite);color:white}
+#vb-title{margin-right:auto;padding-left:6px;font-size:1.15rem}
+#vb #vb-close{font:26px/1 sans-serif;min-width:44px;background:#ffffff19;border-radius:50%}
+#vb-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:15px}
+#vb-log p{background:var(--fundo);padding:12px 15px;margin:0 0 10px;border-radius:16px 16px 16px 4px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.5}
+#vb-log p.vb-me{background:#dbf8f3;border-radius:16px 16px 4px 16px;width:fit-content;margin-left:auto;max-width:90%}
+#vb-choices{display:grid;gap:6px}
+#vb-choices button{color:var(--cor-esc);text-align:left;border:1px solid var(--linha);border-radius:13px}
+#vb-choices button:hover{background:var(--cor-claro)}
+#vb-form{border-top:1px solid var(--linha)}
+#vb-form[hidden],#vb-human[hidden]{display:none}
+#vb-form input{font:inherit;font-size:16px;flex:1;min-width:0;width:0;border:1px solid #aaaaca;border-radius:12px;padding:10px}
+#vb-form button,#vb-choices a{background:var(--cor-esc);color:white;border-radius:12px}
+#vb-choices a{display:block;text-align:center;padding:12px;text-decoration:none}
+.vb-note{padding:5px 16px 10px;color:var(--suave);font-size:.8rem}
+#vb #vb-human{color:var(--cor-esc);text-decoration:underline;padding:0}
+@media(max-height:480px){.vb-head,#vb-form{padding-block:2px}.vb-note{padding-block:0}}
