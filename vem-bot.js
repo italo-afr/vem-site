@@ -55,7 +55,7 @@
     form.hidden = human.hidden = true;
     ask('Confira a mensagem antes de continuar:\n\n' + text + '\n\nAtendimento: ' + CONFIG.horario + ' (Brasília). O pedido só chega quando você enviar no WhatsApp.');
     const link = document.createElement('a');
-    link.href = CONTATO.url(text);
+    link.href = CONTATO.url(text, new URLSearchParams(location.search).get('origem'));
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = 'Continuar no WhatsApp ↗';
