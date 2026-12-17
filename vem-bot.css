@@ -25,3 +25,14 @@ html:has(#vb[open]){overflow:hidden}
 .vb-note{padding:5px 16px 10px;color:var(--suave);font-size:.8rem}
 #vb #vb-human{color:var(--cor-esc);text-decoration:underline;padding:0}
 @media(max-height:480px){.vb-head,#vb-form{padding-block:2px}.vb-note{padding-block:0}}
+#vb-choices fieldset{min-width:0;border:1px solid var(--linha);border-radius:15px;padding:4px 12px}
+#vb-choices legend,.vb-field{font-weight:750;font-size:.9rem}
+#vb-choices fieldset label{display:flex;align-items:center;gap:9px;min-height:45px;font-size:.88rem;cursor:pointer}
+#vb-choices fieldset small{margin-left:auto;white-space:nowrap}
+#vb-choices fieldset input{width:19px;height:19px;accent-color:var(--cor-esc);flex:none}
+#vb-choices small{color:var(--suave);line-height:1.45}
+.vb-field{display:grid;gap:5px;margin-top:5px;min-width:0}
+.vb-field :is(select,input){background:white;color:var(--tinta);width:100%;min-width:0;font:inherit;font-weight:400;font-size:16px;border:1px solid #aaaaca;padding:10px;border-radius:10px;min-height:44px}
+.vb-summary{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#eaf9f6;border-radius:12px;font-size:.91rem;line-height:1.6;margin:6px 0}
+#vb-choices{grid-template-columns:minmax(0,1fr)}
+#vb-choices .vb-summary~button{text-align:center}
