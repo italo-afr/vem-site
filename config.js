@@ -5,7 +5,16 @@ const CONFIG = {
   email: "vemsitecontato@gmail.com",
   linkedin: "https://www.linkedin.com/company/vemsite/",
   instagram: "https://www.instagram.com/vemsite/",
+  // Perfil da Empresa no Google: ficha no Maps e link direto para deixar uma avaliação.
+  google: "https://maps.google.com/?cid=11684054712242845354",
+  avaliarGoogle: "https://g.page/r/Caq2diPbGSaiEBM/review",
   horario: "Segunda a sexta, das 18h30 às 21h30 e aos sábados das 9h às 13h",
+  // O mesmo horário no formato dos dados para o Google (dias em inglês, como pede o schema.org).
+  // Ao mudar o horário, atualize as duas linhas.
+  horarios: [
+    { dias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], abre: "18:30", fecha: "21:30" },
+    { dias: ["Saturday"], abre: "09:00", fecha: "13:00" },
+  ],
   // Chave gratuita da API PageSpeed Insights (Google Cloud). Restrinja a chave ao
   // domínio do site. Vazia = o raio-X vira pedido manual pelo WhatsApp.
   pagespeedKey: "AIzaSyD3LGKyQCyFFr-2ylO8D7OWY3Tbv6Ws1nY",

@@ -816,6 +816,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: 12px; }
   .artigo-precos small { font-size: .77rem; }
   .artigo-precos th[scope=row] { width: 31%; }
   .artigo-precos td:nth-child(2) { width: 27%; }
+  .artigo-planos th[scope=row] { width: 26%; }
+  .artigo-planos td:nth-child(2) { width: auto; }
   .artigo .artigo-intro { font-size: 1.02rem; }
 }
 .artigo-cta h2 { margin-top: 0; }
